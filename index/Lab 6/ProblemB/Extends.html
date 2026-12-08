@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Grade Calculator</title>
+    <!-- Link the external style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Student Grade Calculator</h2>
+    <!-- "return" stops the page from reloading when checkMark() returns false -->
+    <form name="gradeForm" onsubmit="return checkMark()">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br>
+        <label for="mark">Mark (0-100):</label>
+        <input type="text" id="mark" name="mark"><br>
+        <button type="submit">Check Grade</button>
+        <!-- Random Mark button: type="button" so it does not submit the form -->
+        <button type="button" onclick="randomMark()">Random Mark</button>
+    </form>
+    <p id="result"></p>
+    <!-- Date and time the grade was checked -->
+    <p id="checkedOn"></p>
+    <button onclick="showTable()">Show Grade Table</button>
+    <div id="tableContainer"></div>
+    <script src="Extends.js"></script>
+</body>
+</html>
