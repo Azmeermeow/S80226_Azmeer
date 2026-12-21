@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoKampus Volunteer Day</title>
+  <!-- External stylesheet (all CSS moved out of this file) -->
+  <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+
+  <!-- Side navigation: fixed on the left, links jump to each section -->
+  <nav class="sidenav" aria-label="Page sections">
+    <a href="#home">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#progress">Progress</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <!-- Main content is pushed right so the nav never covers it -->
+  <main class="main">
+
+    <!-- Banner: image with transparent text on top -->
+    <section id="home" class="banner">
+      <img src="banner.jpg" alt="Students cleaning the beach">
+      <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+    </section>
+
+    <!-- Slideshow: slides are shown one at a time by JavaScript -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+      <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+      <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+    </section>
+
+    <!-- Progress bar section: bar, percentage text, message and buttons -->
+    <section id="progress">
+      <h2>Volunteer Registration Progress</h2>
+      <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+      <p>Progress: <span id="percent">0%</span></p>
+      <p id="message" class="message" aria-live="polite"></p>
+      <button type="button" id="join">Join as Volunteer</button>
+      <button type="button" id="reset">Reset</button>
+    </section>
+
+    <!-- FAQ section: each question opens and closes on its own -->
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <button type="button" class="collapsible">Who can join?</button>
+      <div class="content"><p>All UMT students are welcome.</p></div>
+
+      <button type="button" class="collapsible">What should I bring?</button>
+      <div class="content"><p>Bring a reusable water bottle, gloves and a hat.</p></div>
+
+      <button type="button" class="collapsible">Is there a registration fee?</button>
+      <div class="content"><p>No. Volunteering is free and lunch is provided.</p></div>
+    </section>
+
+  </main>
+
+  <!-- External JavaScript -->
+  <script src="lab7_ExerA.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampusFit Club Membership</title>
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+
+  <!-- ===== Side navigation: fixed on the left, links to each section ===== -->
+  <nav class="sidenav" aria-label="Page sections">
+    <a href="#about">About</a>
+    <a href="#coach">Coach</a>
+    <a href="#join">Join</a>
+  </nav>
+
+  <!-- Main wrapper is shifted right so the navigation never covers content -->
+  <main class="main">
+
+    <!-- ===== Banner: full-width image with semi-transparent text overlay ===== -->
+    <header class="banner">
+      <img src="banner2.jpg" alt="Students exercising together on campus">
+      <div class="overlay">
+        <h1>KampusFit Club</h1>
+        <p>Stay active. Stay strong. Stay together.</p>
+      </div>
+    </header>
+
+    <!-- ===== About section ===== -->
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>KampusFit is a student club that brings together people who love sports and healthy living.
+         We run weekly sessions in running, badminton, yoga and gym training. Everyone is welcome,
+         from complete beginners to experienced athletes.</p>
+    </section>
+
+    <!-- ===== Coach section with profile card ===== -->
+    <section id="coach" class="section">
+      <h2>Meet the Coach</h2>
+      <div class="card">
+        <img class="card-img" src="coach.jpeg" alt="Coach Amir">
+        <h3>Albert Syafiq</h3>
+        <p class="title">Head Coach and Fitness Trainer</p>
+        <p>Amir has ten years of coaching experience and helps members reach their personal fitness goals.</p>
+        <!-- Social media links -->
+        <div class="social">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
+        </div>
+        <!-- Contact button -->
+        <a class="contact-btn" href="mailto:coach@kampusfit.example">Contact</a>
+      </div>
+    </section>
+
+    <!-- ===== Join section: sign-up form placed over a background image ===== -->
+    <section id="join" class="join">
+      <div class="form-box">
+        <h2>Join Us</h2>
+
+        <!-- Progress bar showing how much of the form is complete -->
+        <div class="progress-container">
+          <div class="progress-bar" id="bar"></div>
+        </div>
+        <p>Form completed: <span id="percent">0%</span></p>
+        <p id="message" class="message" aria-live="polite"></p>
+
+        <form id="signup" action="#" method="post">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" required>
+
+          <label for="activity">Preferred activity</label>
+          <select id="activity" name="activity" required>
+            <option value="">Choose one</option>
+            <option value="running">Running</option>
+            <option value="badminton">Badminton</option>
+            <option value="yoga">Yoga</option>
+            <option value="gym">Gym training</option>
+          </select>
+
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- External JavaScript -->
+  <script src="lab7_ExerB.js"></script>
+</body>
+</html>

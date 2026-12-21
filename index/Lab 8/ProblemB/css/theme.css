@@ -1,0 +1,165 @@
+/* ==========================================================
+   TechZone Gadget Store - theme.css
+   Linked AFTER Bootstrap so that it overrides Bootstrap.
+   ========================================================== */
+
+/* 1. THEME VARIABLES (fixed: ":root", semicolons, and the rgb value) */
+:root {
+  --brand: #6d28d9;                 /* purple theme colour */
+  --brand-dark: #4c1d95;
+  --brand-soft: #f3f0ff;
+  --accent: #fbbf24;                /* yellow for buttons and active link */
+  --bs-primary: #6d28d9;
+  --bs-primary-rgb: 109, 40, 217;   /* needed by utilities such as bg-primary */
+  --bs-link-color: #6d28d9;
+  --bs-link-color-rgb: 109, 40, 217;
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-heading-font: "Montserrat", Arial, sans-serif; /* second Google Font for headings */
+}
+
+/* 2. TYPOGRAPHY: headings use Montserrat, paragraphs get line-height 1.6 */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: var(--bs-heading-font);
+}
+
+p {
+  line-height: 1.6;
+}
+
+html {
+  scroll-padding-top: 70px;
+}
+
+/* 3. NAVBAR */
+.bg-brand {
+  background-color: var(--brand);
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  text-align: center;   /* fixed: "centre" is not a valid value */
+  font-weight: 700;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* Active link gets a different colour (yellow) and an underline */
+.navbar .nav-link.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* 4. BUTTONS: .btn-primary uses its own --bs-btn-* variables, so override them */
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+/* Our own yellow button for "Add to Cart", "Shop Now" and "Cart" */
+.btn-accent {
+  --bs-btn-color: #1f1147;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #1f1147;
+  --bs-btn-hover-bg: #f5ae0b;
+  --bs-btn-hover-border-color: #f5ae0b;
+  --bs-btn-active-color: #1f1147;
+  --bs-btn-active-bg: #e09f06;
+  --bs-btn-active-border-color: #e09f06;
+  font-weight: 600;
+}
+
+/* 5. HEADER: gradient background with background-size: cover and white text */
+.hero-header {
+  padding: 4rem 0;
+  color: #fff;
+  background-image: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hero-header .btn {
+  text-shadow: none;
+}
+
+/* 6. SECTIONS */
+.section-title {
+  color: var(--brand-dark);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+/* Yellow underline accent under each section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 0.4rem;
+  background-color: var(--accent);
+}
+
+.bg-soft {
+  background-color: var(--brand-soft);
+}
+
+/* 7. PRODUCT CARDS */
+.card {
+  margin-bottom: 0;        /* spacing now comes from the g-4 gutter */
+  border-radius: 10px;     /* fixed: missing semicolon on the previous line */
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* fixed: ":hovered" is not a real pseudo-class, it is ":hover" */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Picture area drawn with gradients (no photos needed) */
+.product-img {
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-1 { background-image: linear-gradient(135deg, #c4b5fd, #6d28d9); }
+.product-2 { background-image: linear-gradient(135deg, #fbbf24, #6d28d9); }
+.product-3 { background-image: linear-gradient(135deg, #a5b4fc, #1e1b4b); }
+
+.price {
+  color: var(--brand);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* 8. FORM focus ring in the theme colour */
+.form-control:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.25rem rgba(109, 40, 217, 0.25);
+}
+
+/* 9. FOOTER */
+footer {
+  background-color: #212529;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+footer a {
+  color: var(--accent);
+}

@@ -1,0 +1,218 @@
+/* ==========================================================
+   Pantai Permai Resort - theme.css
+   Loaded AFTER Bootstrap so these rules override its defaults.
+   ========================================================== */
+
+/* 1. THEME VARIABLES: override Bootstrap's own CSS variables */
+:root {
+  --brand: #0e7490;            /* sea teal */
+  --brand-dark: #0b3c49;       /* navbar / footer */
+  --brand-sand: #fdf6e7;       /* section background */
+  --brand-accent: #f2b544;     /* buttons, underline */
+
+  --bs-primary: #0e7490;
+  --bs-primary-rgb: 14, 116, 144;
+  --bs-link-color: #0e7490;
+  --bs-link-color-rgb: 14, 116, 144;
+  --bs-link-hover-color: #0b3c49;
+  --bs-body-color: #22333b;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-heading-font: "Playfair Display", Georgia, serif;
+}
+
+/* 2. BASE: fonts, headings and anchor offset for the sticky bar */
+html {
+  scroll-padding-top: 70px;
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading-font,
+.navbar-brand {
+  font-family: var(--bs-heading-font);
+}
+
+h2, h3 {
+  color: var(--brand-dark);
+}
+
+section[id] {
+  scroll-margin-top: 70px;
+}
+
+/* 3. NAVBAR */
+.site-header {
+  background-color: var(--brand);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: #fff;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar .nav-link:hover {
+  color: #fff;
+}
+
+/* Active link: accent colour with an underline */
+.navbar .nav-link.active {
+  color: var(--brand-accent);
+  border-bottom-color: var(--brand-accent);
+}
+
+/* 4. BRANDED BUTTON (our own class) */
+.btn-brand {
+  --bs-btn-color: var(--brand-dark);
+  --bs-btn-bg: var(--brand-accent);
+  --bs-btn-border-color: var(--brand-accent);
+  --bs-btn-hover-color: var(--brand-dark);
+  --bs-btn-hover-bg: #e5a52f;
+  --bs-btn-hover-border-color: #e5a52f;
+  --bs-btn-active-color: var(--brand-dark);
+  --bs-btn-active-bg: #d9992a;
+  --bs-btn-active-border-color: #d9992a;
+  --bs-btn-focus-shadow-rgb: 242, 181, 68;
+  font-weight: 600;
+}
+
+/* 5. HERO CAROUSEL: gradient backgrounds with background-size: cover */
+.hero-slide {
+  min-height: 420px;
+  height: 60vh;
+  max-height: 560px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-1 { background-image: linear-gradient(135deg, #0e7490 0%, #0b3c49 100%); }
+.hero-2 { background-image: linear-gradient(135deg, #b45309 0%, #0e7490 100%); }
+.hero-3 { background-image: linear-gradient(135deg, #0b3c49 0%, #0e7490 60%, #f2b544 140%); }
+
+.hero-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4rem 2rem;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content .btn {
+  text-shadow: none;
+}
+
+/* Smaller heading on phones so it never overflows */
+@media (max-width: 575.98px) {
+  .hero-content .display-3 { font-size: 2rem; }
+  .hero-content { padding: 0 3rem 2rem; }
+}
+
+/* 6. SECTIONS */
+.bg-sand {
+  background-color: var(--brand-sand);
+}
+
+.section-title {
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  position: relative;
+}
+
+/* Accent underline under the section titles */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 0.5rem;
+  background-color: var(--brand-accent);
+}
+
+.section-title.text-center::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 7. ROOM CARDS */
+.room-img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+.room-1 { background-image: linear-gradient(135deg, #8fcad6, #0e7490); }
+.room-2 { background-image: linear-gradient(135deg, #f2b544, #0e7490); }
+.room-3 { background-image: linear-gradient(135deg, #bfe3ea, #0b3c49); }
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-featured {
+  border-color: var(--brand);
+}
+
+/* 8. FORM */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* 9. FOOTER */
+.site-footer {
+  background-color: var(--brand-dark);
+  color: #fff;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a:hover {
+  color: var(--brand-accent);
+}
+
+.site-footer h2 {
+  color: #fff;
+  font-family: var(--bs-body-font-family);
+  letter-spacing: 0.05em;
+}
+
+.footer-rule {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 10. NO SIDEWAYS SCROLL */
+html, body {
+  overflow-x: hidden;
+}
